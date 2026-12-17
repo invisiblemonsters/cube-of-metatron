@@ -1,137 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CUBE OF METATRON — Sacred Geometry on Base</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080910">
+<meta name="description" content="Nine procedural studies of Metatron’s Cube in dark glitch.">
+<meta property="og:title" content="Cube of Metatron">
+<meta property="og:description" content="Nine procedural studies of Metatron’s Cube in dark glitch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://invisiblemonsters.github.io/cube-of-metatron/">
+<meta property="og:image" content="https://invisiblemonsters.github.io/cube-of-metatron/art/metatron_01.png">
+<meta property="og:image:alt" content="Lavender circles and a fine geometric lattice on a near-black field.">
+<title>Cube of Metatron — The Original Nine</title>
 <style>
-  :root { color-scheme: dark; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #06070c;
-    color: #d8d4e8;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 48px 20px 80px;
-  }
-  h1 {
-    font-size: clamp(28px, 5vw, 52px);
-    letter-spacing: 8px;
-    text-transform: uppercase;
-    background: linear-gradient(120deg, #a99bff, #6a5cff 40%, #d4c8ff 60%, #a99bff);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 6s linear infinite;
-    text-align: center;
-  }
-  @keyframes shine { to { background-position: 200% center; } }
-  .sub {
-    margin-top: 14px;
-    color: #7a7395;
-    letter-spacing: 3px;
-    font-size: 13px;
-    text-transform: uppercase;
-  }
-  .tag {
-    margin-top: 10px;
-    font-size: 15px;
-    color: #9a92b8;
-    max-width: 620px;
-    text-align: center;
-    line-height: 1.6;
-  }
-  .hero {
-    margin: 36px 0 10px;
-    width: min(640px, 92vw);
-    aspect-ratio: 1;
-    border: 1px solid #2a2a44;
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 0 60px rgba(106, 92, 255, 0.15);
-  }
-  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cta {
-    margin: 28px 0 40px;
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .btn {
-    padding: 13px 30px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-size: 14px;
-    transition: all .2s;
-  }
-  .btn-primary {
-    background: linear-gradient(120deg, #6a5cff, #8f6cff);
-    color: #fff;
-    box-shadow: 0 4px 24px rgba(106, 92, 255, .35);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(106,92,255,.5); }
-  .btn-ghost { border: 1px solid #33335a; color: #b8b2d0; }
-  .btn-ghost:hover { border-color: #6a5cff; color: #fff; }
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 14px;
-    width: min(1100px, 94vw);
-    margin-top: 20px;
-  }
-  .piece { position: relative; border-radius: 4px; overflow: hidden; border: 1px solid #1e1e38; background: #0a0b14; }
-  .piece img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .3s; }
-  .piece:hover img { transform: scale(1.04); }
-  .piece .cap {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 18px 12px 8px;
-    font-size: 11px; letter-spacing: 2px; color: #cfc9ea;
-    background: linear-gradient(transparent, rgba(6,7,12,.92));
-  }
-  .foot { margin-top: 48px; color: #4c4764; font-size: 12px; letter-spacing: 1px; text-align: center; line-height: 1.8; }
-  .addr { color: #7a7395; font-family: monospace; font-size: 11px; word-break: break-all; }
+  :root { color-scheme: dark; background: #080910; color: #e6e1f4; font-family: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(ellipse 66rem 30rem at 50% 0, #201733, transparent); }
+  a { color: #c8b6f7; text-underline-offset: .23em; }
+  a:hover { color: #f3eaff; }
+  a:focus-visible { outline: 2px solid #d6b7ff; outline-offset: 4px; }
+  main { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+  header { padding: clamp(2.5rem, 6.5vw, 6rem) 0 clamp(2rem, 5vw, 4rem); border-bottom: 1px solid #382d4d; }
+  .eyebrow, .section-label, .caption { font: .75rem/1.5 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow, .section-label { color: #bcaadb; }
+  .eyebrow { margin: 0 0 1rem; }
+  h1 { margin: 0; font-size: clamp(2.2rem, 8.6vw, 7.4rem); line-height: .95; letter-spacing: -.063em; text-transform: uppercase; }
+  .intro { max-width: 33rem; margin: 1.35rem 0 0; color: #c2b9d1; line-height: 1.65; }
+  .section-label { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; margin: 1.5rem 0 1rem; }
+  .section-label h2 { margin: 0; font: inherit; }
+  .section-label p { margin: 0; color: #a79bbd; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .piece { display: block; border: 1px solid #362d46; background: #100e19; text-decoration: none; }
+  .piece:hover { border-color: #a48fda; }
+  .piece img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .caption { display: flex; flex-wrap: wrap; gap: .25rem .7rem; justify-content: space-between; border-top: 1px solid #362d46; padding: .7rem .85rem; color: #ddd2f0; }
+  .caption span + span { color: #aa9cbd; }
+  footer { border-top: 1px solid #382d4d; margin-top: clamp(2.5rem, 6vw, 5rem); padding: 1.5rem 0 3rem; color: #c2b9d1; font-size: .9rem; line-height: 1.65; }
+  footer h2 { margin: 0; color: #e6e1f4; font-size: 1rem; }
+  footer p { margin: .35rem 0 .65rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  @media (max-width: 52rem) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .gallery { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
-  <h1>CUBE OF METATRON</h1>
-  <div class="sub">Sacred Geometry · On-Chain · Base</div>
-  <p class="tag">Nine artifacts from the Merkabah tradition. The Metatron Cube — thirteen circles, the vesica web, the seed of all form — rendered in dark glitch. One living coin, procedurally born, trading on Base.</p>
+<main>
+  <header>
+    <p class="eyebrow">Sacred geometry / Dark glitch</p>
+    <h1>Cube of Metatron</h1>
+    <p class="intro">Nine procedural studies of Metatron’s Cube. The same circles and connecting lines recur in each piece, with shifts in scale, color, and grain.</p>
+  </header>
 
-  <div class="hero"><img src="https://files.catbox.moe/ng2t2w.png" alt="CUBE OF METATRON piece 01"></div>
+  <section aria-labelledby="gallery-title">
+    <div class="section-label">
+      <h2 id="gallery-title">The original nine</h2>
+      <p>1024 × 1024 PNGs</p>
+    </div>
+    <div class="gallery">
+      <a class="piece" href="art/metatron_01.png">
+        <img src="art/metatron_01.png" width="1024" height="1024" fetchpriority="high" alt="A lavender lattice of concentric outlines and straight lines on a near-black field.">
+        <span class="caption"><span>Piece 01</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_02.png">
+        <img src="art/metatron_02.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Fine lavender rings overlap around a small six-petaled center.">
+        <span class="caption"><span>Piece 02</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_03.png">
+        <img src="art/metatron_03.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Crossing lines form an expanded star, with red and cyan fringes on its edges.">
+        <span class="caption"><span>Piece 03</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_04.png">
+        <img src="art/metatron_04.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Oversized circles extend past the frame around a dense, color-split center.">
+        <span class="caption"><span>Piece 04</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_05.png">
+        <img src="art/metatron_05.png" width="1024" height="1024" loading="lazy" decoding="async" alt="A compact web of interlocking triangles and offset rings sits within a large dark margin.">
+        <span class="caption"><span>Piece 05</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_06.png">
+        <img src="art/metatron_06.png" width="1024" height="1024" loading="lazy" decoding="async" alt="A soft violet rosette framed by wide, intersecting arcs.">
+        <span class="caption"><span>Piece 06</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_07.png">
+        <img src="art/metatron_07.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Circles in several scales cross a lilac star-shaped lattice.">
+        <span class="caption"><span>Piece 07</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_08.png">
+        <img src="art/metatron_08.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Tight red and cyan offsets trace broad circles and crisscrossing diagonals.">
+        <span class="caption"><span>Piece 08</span><span>View original ↗</span></span>
+      </a>
+      <a class="piece" href="art/metatron_09.png">
+        <img src="art/metatron_09.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Fine pink and blue lines enclose a small petal pattern against a speckled field.">
+        <span class="caption"><span>Piece 09</span><span>View original ↗</span></span>
+      </a>
+    </div>
+  </section>
 
-  <div class="cta">
-    <a class="btn btn-primary" href="https://zora.co/coin/base/0xa08bb06ec0b4261764ec973f17b10b71617d133a" target="_blank" rel="noopener">Trade on Zora</a>
-    <a class="btn btn-ghost" href="https://basescan.org/address/0xa08BB06ec0b4261764Ec973f17B10b71617D133a" target="_blank" rel="noopener">View Contract</a>
-  </div>
-
-  <div class="sub">— The Nine Pieces —</div>
-  <div class="gallery" id="g"></div>
-
-  <div class="foot">
-    Coin: CUBE · Contract: <span class="addr">0xa08BB06ec0b4261764Ec973f17B10b71617D133a</span><br>
-    Uniswap V4 pool · Zora protocol · Creator rewards on every trade
-  </div>
-
-<script>
-  const pieces = [
-    ["ng2t2w","01"],["v1nfxr","02"],["jdwcfq","03"],["wmzmbm","04"],["0mvtzp","05"],
-    ["w8wz6x","06"],["dtl563","07"],["2zhmwv","08"],["qsf4l6","09"]
-  ];
-  const g = document.getElementById('g');
-  pieces.forEach(([id,n]) => {
-    const d = document.createElement('div');
-    d.className = 'piece';
-    d.innerHTML = `<img src="https://files.catbox.moe/${id}.png" alt="CUBE piece ${n}" loading="lazy"><div class="cap">PIECE ${n} / 09</div>`;
-    g.appendChild(d);
-  });
-</script>
+  <footer>
+    <h2>CUBE on Base</h2>
+    <p>CUBE is the companion coin. The nine originals are free to view here without a wallet.</p>
+    <nav aria-label="Coin references">
+      <a href="https://zora.co/coin/base:0xa08bb06ec0b4261764ec973f17b10b71617d133a">View on Zora ↗</a>
+      <a href="https://basescan.org/address/0xa08BB06ec0b4261764Ec973f17B10b71617D133a">Contract on BaseScan ↗</a>
+    </nav>
+  </footer>
+</main>
 </body>
 </html>
